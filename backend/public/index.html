@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cash Dividend Event Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <h1>Cash Dividend Event Tracker</h1>
+
+    <form id="event-form">
+      <h2>Event Information</h2>
+
+      <label>Event ID</label>
+      <input type="text" id="event_id" required />
+
+      <label>Event Type</label>
+      <input type="text" id="event_type" value="CASH_DIVIDEND" required />
+
+      <label>Source</label>
+      <input type="text" id="source" required />
+
+      <label>Event Status</label>
+      <input type="text" id="event_status" value="PRELIMINARY" required />
+
+      <h2>Security Information</h2>
+
+      <label>ISIN</label>
+      <input type="text" id="isin" required />
+
+      <h2>Important Dates</h2>
+
+      <label>Announcement Date</label>
+      <input type="date" id="announcement_date" required />
+
+      <label>Ex-Date</label>
+      <input type="date" id="ex_date" />
+
+      <label>Record Date</label>
+      <input type="date" id="record_date" />
+
+      <label>Payment Date</label>
+      <input type="date" id="payment_date" />
+
+      <h2>Dividend & Holding Information</h2>
+
+      <label>Dividend Amount</label>
+      <input type="number" step="0.01" id="dividend_amount" />
+
+      <label>Currency</label>
+      <input type="text" id="currency" />
+
+      <label>Total Holding</label>
+      <input type="number" step="0.01" id="total_holding" />
+
+      <label>Holding Date</label>
+      <input type="date" id="holding_date" />
+
+      <label>Holding Source</label>
+      <input type="text" id="holding_source" />
+
+      <button type="submit">Create Event</button>
+    </form>
+
+    <div id="result"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
