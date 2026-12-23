@@ -2,6 +2,8 @@
 
 A web application to help banking operations teams record, check and track corporate action events, starting with cash dividends.
 
+The project is being developed with Claude Code as an AI coding agent, as part of my learning journey in AI-assisted software development.
+
 ## Project Overview
 
 A corporate action is an event started by a company that affects its shareholders, such as a dividend payment, a stock split or a merger.
@@ -20,6 +22,22 @@ The project aims to turn a real banking operations process into a clear and simp
 
 It also shows how business analysis can be carried through to working software, from understanding a process to designing and building an application for it.
 
+## AI-Assisted Development & Learning
+
+I started this project with a basic working cash dividend application and my knowledge of banking operations. I am now learning AI-assisted software development, using Claude Code as my AI coding agent.
+
+So far, I have set up the project context and documentation that Claude Code uses:
+
+- [AGENTS.md](AGENTS.md) gives the project summary, commands and rules.
+- [CLAUDE.md](CLAUDE.md) loads AGENTS.md when Claude Code starts.
+- [PRODUCT.md](PRODUCT.md) describes the requirements and scope.
+- [DESIGN.md](DESIGN.md) describes how the interface should look.
+- The [knowledge](knowledge/README.md) folder records findings from earlier work.
+
+This documentation provides Claude Code with the project context, requirements, design guidelines and findings it needs when working on the project across different sessions.
+
+My next step is to continue developing the application with Claude Code: using it to investigate issues, plan changes, write and review code, and test improvements. My goal is to build my AI skills while making sure I understand each change and take ownership of the development process.
+
 ## Scope
 
 Version 1 covers cash dividends only. The intended workflow follows an event from the time it is received, through review and validation, to preparing the client notification letter and completing the event.
@@ -34,12 +52,12 @@ The project is in development. At this stage, a cash dividend event can be enter
 
 ## Technology Stack
 
-| Area | Technology |
-|---|---|
-| Frontend | HTML, CSS and JavaScript, without a framework |
-| Backend | Node.js and Express |
-| Database | PostgreSQL, using the `pg` package |
-| Configuration | `dotenv` |
+| Area          | Technology                                    |
+| ------------- | --------------------------------------------- |
+| Frontend      | HTML, CSS and JavaScript, without a framework |
+| Backend       | Node.js and Express                           |
+| Database      | PostgreSQL, using the `pg` package            |
+| Configuration | `dotenv`                                      |
 
 ## Project Structure
 
@@ -80,9 +98,9 @@ npm install
 
 **The repository does not include a database setup script yet**, so the tables have to be created by hand in a PostgreSQL database. The application uses these tables and columns:
 
-| Table | Columns used by the application |
-|---|---|
-| `securities` | `isin`, `security_name` |
+| Table                  | Columns used by the application                                                                                                                                                                                                  |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `securities`           | `isin`, `security_name`                                                                                                                                                                                                          |
 | `cash_dividend_events` | `event_id`, `isin`, `event_type`, `announcement_date`, `ex_date`, `record_date`, `payment_date`, `dividend_amount`, `currency`, `event_status`, `total_holding`, `holding_date`, `holding_source`, `processing_status`, `source` |
 
 `event_id` must be unique, because the application relies on this to reject duplicate events. The `securities` table must contain the ISIN of any security you want to use.
